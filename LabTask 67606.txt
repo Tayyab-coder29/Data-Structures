@@ -1,0 +1,361 @@
+Lab Tasks # 1:
+Write a program which should implement a double linked list.
+Elements of this doubly linked list should be of float type,
+user will provide values as input for elements of this double
+linked list. Your program should allow searching of a value 
+specified by user in double linked list and it will also allow
+deletion of a value specified by user from this double linked list.
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    float data;
+    Node* prev;
+    Node* next;
+};
+
+class DoublyLinkedList {
+private:
+    Node* head;
+
+public:
+    DoublyLinkedList() {
+        head = NULL;
+    }
+
+    void insert(float value) {
+        Node* newNode = new Node();
+        newNode->data = value;
+        newNode->next = NULL;
+        newNode->prev = NULL;
+
+        if (head == NULL) {
+            head = newNode;
+        } else {
+            Node* temp = head;
+            while (temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newNode;
+            newNode->prev = temp;
+        }
+    }
+
+    void displayForward() {
+        Node* temp = head;
+        if (temp == NULL) {
+            cout << "List is empty.\n";
+            return;
+        }
+        cout << "List (forward): ";
+        while (temp != NULL) {
+            cout << temp->data << " ";
+            temp = temp->next;
+        }
+        cout << endl;
+    }
+
+    void displayBackward() {
+        Node* temp = head;
+        if (temp == NULL) 
+        {
+            cout << "List is empty.\n";
+            return;
+        }
+
+        while (temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+
+        cout << "List (backward): ";
+        while (temp != NULL) 
+        {
+            cout << temp->data << " ";
+            temp = temp->prev;
+        }
+        cout << endl;
+    }
+
+    bool searchFromHead(float value) 
+    {
+        Node* temp = head;
+        while (temp != NULL) 
+        {
+            if (temp->data == value)
+            {
+                return true;
+            }
+            temp = temp->next;
+        }
+        return false;
+    }
+
+   bool searchAndDelete(float value) 
+   {
+    Node* temp = head;
+    while (temp != NULL) 
+    {
+        if (temp->data == value) 
+        {
+
+            if (temp == head) 
+            {
+                head = head->next;
+                if (head != NULL)
+                {
+                    head->prev = NULL;
+                }
+            } 
+            else 
+            {
+                if (temp->next != NULL)
+                {
+                    temp->next->prev = temp->prev;
+                }
+                if (temp->prev != NULL)
+                {
+                    temp->prev->next = temp->next;
+                }
+            }
+            delete temp;
+            cout << "Value " << value << " found and deleted.\n";
+            return true;
+        }
+        temp = temp->next;
+    }
+    return false;
+}
+
+};
+
+int main() 
+{
+    DoublyLinkedList list;
+    int n;
+    float val;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++) 
+    {
+        cout << "Enter float value " << i + 1 << ": ";
+        cin >> val;
+        list.insert(val);
+    }
+
+    cout << "\n--- Doubly Linked List ---\n";
+    list.displayForward();
+    list.displayBackward();
+
+    cout << "\nEnter value to search from head: ";
+    cin >> val;
+    if (list.searchFromHead(val))
+    {
+        cout << "Value " << val << " found (from head).\n";
+    }
+    else
+    {
+        cout << "Value " << val << " not found (from head).\n";
+    }
+
+    cout << "\nEnter value to search from tail: ";
+    cin >> val;
+
+    if (list.searchAndDelete(val))
+    {
+        cout << "Value " << val << " found (from tail).\n";
+    }
+    else
+    {
+        cout << "Value " << val << " not found (from tail).\n";
+    }
+
+    cout << "\nEnter value to delete: ";
+    cin >> val;
+    list.searchAndDelete(val);
+
+    cout << "\nUpdated list after deletion:\n";
+    list.displayForward();
+    list.displayBackward();
+
+    return 0;
+}
+
+
+
+
+Lab Tasks # 2:
+Write a program which should implement a circular linked list. 
+Elements of this linked list should be of float type, user will 
+provide values as input for elements of this circular linked list. 
+Your program should allow searching of a value specified by user 
+in circular linked list and it will also allow deletion of a value 
+specified by user from this circular linked list.
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    float data;
+    Node* prev;
+    Node* next;
+};
+
+class CircularDoublyLinkedList {
+private:
+    Node* head;
+
+public:
+    CircularDoublyLinkedList()
+    {
+        head = NULL;
+    }
+
+    void insert(float value) 
+    {
+        Node* newNode = new Node();
+        newNode->data = value;
+
+        if (head == NULL) 
+        {
+            newNode->next = newNode;
+            newNode->prev = newNode;
+            head = newNode;
+        } 
+        else 
+        {
+            Node* tail = head->prev;
+
+            tail->next = newNode;
+            newNode->prev = tail;
+            newNode->next = head;
+            head->prev = newNode;
+        }
+    }
+
+    void displayForward() 
+    {
+        if (head == NULL) 
+        {
+            cout << "List is empty.\n";
+            return;
+        }
+
+        Node* temp = head;
+        cout << "List (forward): ";
+        do {
+            cout << temp->data << " ";
+            temp = temp->next;
+        } while (temp != head);
+        cout << endl;
+    }
+
+    void displayBackward() 
+    {
+        if (head == NULL) 
+        {
+            cout << "List is empty.\n";
+            return;
+        }
+
+        Node* temp = head->prev;
+        cout << "List (backward): ";
+        do {
+            cout << temp->data << " ";
+            temp = temp->prev;
+        } while (temp != head->prev);
+        cout << endl;
+    }
+
+    bool searchFromHead(float value) 
+    {
+        if (head == NULL) return false;
+
+        Node* temp = head;
+        do {
+            if (temp->data == value)
+                return true;
+            temp = temp->next;
+        } while (temp != head);
+
+        return false;
+    }
+
+    bool searchAndDelete(float value) {
+        if (head == NULL) return false;
+
+        Node* temp = head;
+        do {
+            if (temp->data == value) 
+            {
+                if (temp->next == temp && temp->prev == temp) 
+                {
+                    delete temp;
+                    head = NULL;
+                } 
+                else 
+                {
+                    temp->prev->next = temp->next;
+                    temp->next->prev = temp->prev;
+                    if (temp == head)
+                        head = temp->next;
+                    delete temp;
+                }
+                cout << "Value " << value << " found and deleted.\n";
+                return true;
+            }
+            temp = temp->next;
+        } while (temp != head);
+
+        return false;
+    }
+};
+
+int main() 
+{
+    CircularDoublyLinkedList list;
+    int n;
+    float val;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++) 
+    {
+        cout << "Enter float value " << i + 1 << ": ";
+        cin >> val;
+        list.insert(val);
+    }
+
+    cout << "\n--- Circular Doubly Linked List ---\n";
+    list.displayForward();
+    list.displayBackward();
+
+    cout << "\nEnter value to search from head: ";
+    cin >> val;
+    if (list.searchFromHead(val))
+    {
+        cout << "Value " << val << " found (from head).\n";
+    }
+    else
+    {
+        cout << "Value " << val << " not found (from head).\n";
+    }
+
+    cout << "\nEnter value to search and delete: ";
+    cin >> val;
+    if (!list.searchAndDelete(val))
+    {
+        cout << "Value " << val << " not found in list.\n";
+    }
+
+    cout << "\nUpdated list after deletion:\n";
+    list.displayForward();
+    list.displayBackward();
+
+    return 0;
+}
